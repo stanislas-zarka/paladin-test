@@ -1,6 +1,6 @@
 import { readFile } from "fs/promises";
 import type { Practitioner } from "./src/domain.ts";
-import { getFreeSlots } from "./src/scheduler.ts";
+import { getCommonFreeSlots } from "./src/scheduler.ts";
 
 async function main(): Promise<void> {
   const data = await readFile("./data.json", "utf-8");
@@ -8,10 +8,7 @@ async function main(): Promise<void> {
 
   const practitioners: Practitioner[] = parsed.practitioners;
 
-  const result = practitioners.map(practitioner => ({
-    id: practitioner.id,
-    freeSlots: getFreeSlots(practitioner),
-  }));
+  const result: number[] = getCommonFreeSlots(practitioners);
 
   console.log(JSON.stringify(result, null, 2));
 }

@@ -20,3 +20,16 @@ export function getFreeSlots(practitioner: Practitioner): number[] {
 
   return freeSlots;
 }
+
+export function getCommonFreeSlots(practitioners: Practitioner[]): number[] {
+  if (practitioners.length === 0) return [];
+
+  let commonSlots = getFreeSlots(practitioners[0]);
+
+  for (let i = 1; i < practitioners.length; i++) {
+    const freeSlotsSet = new Set(getFreeSlots(practitioners[i]));
+    commonSlots = commonSlots.filter(slot => freeSlotsSet.has(slot));
+  }
+
+  return commonSlots;
+}
